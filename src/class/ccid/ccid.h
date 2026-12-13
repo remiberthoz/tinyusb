@@ -139,7 +139,7 @@ typedef struct {
 #define CCID_MSG_P2R_TUSB_BLANK 0
 #define CCID_MSG_R2P_TUSB_BLANK 0
 
-#define CCID_RESPONSE_HEADER \
+#define PRIV_CCID_RESPONSE_HEADER_PARTIAL_FIELDS \
   uint8_t bMessageType; \
   uint32_t dwLength;    \
   uint8_t bSlot;        \
@@ -148,26 +148,26 @@ typedef struct {
   uint8_t bError;
   
 typedef struct {
-  CCID_RESPONSE_HEADER;
+  PRIV_CCID_RESPONSE_HEADER_PARTIAL_FIELDS;
   uint8_t extraField;
 } __attribute__((packed)) ccid_response_header_t;
 
 #define CCID_MSG_R2P_DATA_BLOCK 0x80
 typedef struct {
-  CCID_RESPONSE_HEADER;
+  PRIV_CCID_RESPONSE_HEADER_PARTIAL_FIELDS;
   uint8_t bChainParameter;
   uint8_t abData[];
 } __attribute__((packed)) ccid_data_block_t;
 
 #define CCID_MSG_R2P_SLOT_STATUS 0x81
 typedef struct {
-  CCID_RESPONSE_HEADER;
+  PRIV_CCID_RESPONSE_HEADER_PARTIAL_FIELDS;
   uint8_t bClockStatus;
 } __attribute__((packed)) ccid_slot_status_t;
 
 #define CCID_MSG_R2P_PARAMETERS 0x82
 typedef struct {
-  CCID_RESPONSE_HEADER;
+  PRIV_CCID_RESPONSE_HEADER_PARTIAL_FIELDS;
   uint8_t bProtocolNum;
   uint8_t bmFindexDindex;
   uint8_t bmTCCKS;
@@ -180,14 +180,14 @@ typedef struct {
 
 #define CCID_MSG_R2P_ESCAPE 0x83
 typedef struct {
-  CCID_RESPONSE_HEADER;
+  PRIV_CCID_RESPONSE_HEADER_PARTIAL_FIELDS;
   uint8_t bProtocolNum;
   uint8_t abData[];
 } __attribute__((packed)) ccid_escape_t;
 
 #define CCID_MSG_R2P_DATA_RATE_AND_CLOCK_FREQUENCY 0x84
 typedef struct {
-  CCID_RESPONSE_HEADER;
+  PRIV_CCID_RESPONSE_HEADER_PARTIAL_FIELDS;
   uint32_t dwClockFrequency;
   uint32_t dwDataRate;
 } __attribute__((packed)) ccid_data_rate_and_clock_frequency_t;
